@@ -1,7 +1,7 @@
 OUT=out
 VPATH=src
 
-all: $(OUT)/index.html test1 literate events
+all: $(OUT)/index.html test1 literate events docs
 
 .SECONDARY:
 
@@ -11,6 +11,14 @@ events: $(OUT)/events.stamp
 	gforth src/events_lit.fs -e bye
 
 LITERATE_TOOL=src/literate_lit.fs
+
+publish:
+	mkdir -p $@
+	cp $(OUT)/*.html $@/
+	cp $(OUT)/*.mobi $@/
+	cp $(OUT)/*.pdf $@/
+	cp $(OUT)/*.fs $@/
+	git add $@/*
 
 $(OUT):
 	mkdir -p $@
@@ -48,18 +56,6 @@ $(OUT)/index.html: src/index.html | $(OUT)
 deploy:
 	cp $(OUT)/literate.mobi /Volumes/Kindle/documents
 	diskutil eject Kindle
-
-publish:
-	make clean
-	git checkout gh-pages
-	git merge master
-	make clean
-	make
-	git add `find out -type f`
-	git commit -m "Publish"
-	make clean
-	git checkout master
-	git push
 
 snap: all
 	rm -rf snapshot
