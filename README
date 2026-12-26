@@ -1,9 +1,0 @@
-Literate Forth
-
-A Forth based system for literate programming.
-Includes several literate programs:
-* literate - The system itself in literate style.
-* events - Event driven programming.
-
-A current sample of output is here:
-https://bradn123.github.io/literateforth/out/index.html

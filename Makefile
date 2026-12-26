@@ -15,7 +15,7 @@ LITERATE_TOOL=src/literate_lit.fs
 $(OUT):
 	mkdir -p $@
 
-$(OUT)/%.stamp: $(OUT)/%.fs $(OUT)/%.mobi | $(OUT)
+$(OUT)/%.stamp: $(OUT)/%.fs $(OUT)/%.mobi $(OUT)/%.pdf | $(OUT)
 	cd $(@D) && touch ../$@
 
 $(OUT)/%.fs: %_lit.fs $(LITERATE_TOOL) | $(OUT)
@@ -27,7 +27,10 @@ $(OUT)/%.opf: %_lit.fs $(LITERATE_TOOL) | $(OUT)
 	cd $(@D) && gforth -e 2 ../$<
 
 $(OUT)/%.mobi: $(OUT)/%.opf | $(OUT)
-	cd $(@D) && ~/kindle/KindleGen_Mac_i386_v2/kindlegen ../$<
+	ebook-convert $< $@
+
+$(OUT)/%.pdf: $(OUT)/%.opf | $(OUT)
+	ebook-convert $< $@
 
 # literate uses literate_tangle.fs to avoid circularity.
 $(OUT)/literate.fs: src/literate_tangled.fs

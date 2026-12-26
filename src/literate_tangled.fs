@@ -789,7 +789,7 @@ create dither-table
 
 
 fvariable gradient-scale
-: 3fg* ( f f f -- f f f )
+: f3g* ( f f f -- f f f )
    gradient-scale f@ f* frot
    gradient-scale f@ f* frot
    gradient-scale f@ f* frot
@@ -802,12 +802,12 @@ fvariable gradient-scale
    0e fmax 1e fmin
    gradient-scale f! ;
 
-fvariable 3f+temp
-: 3f+ ( xyz abc -- x+a y+b z+c )
-  fswap 3f+temp f! frot f+ ( x y a z+c )
-  frot 3f+temp f@ f+ ( x a z+c y+b )
-  3f+temp f! frot frot f+ ( z+c x+a )
-  3f+temp f@ frot ( x+a y+b z+c )
+fvariable f3+temp
+: f3+ ( xyz abc -- x+a y+b z+c )
+  fswap f3+temp f! frot f+ ( x y a z+c )
+  frot f3+temp f@ f+ ( x a z+c y+b )
+  f3+temp f! frot frot f+ ( z+c x+a )
+  f3+temp f@ frot ( x+a y+b z+c )
 ;
 
 
@@ -829,8 +829,8 @@ fvariable 3f+temp
 ;
 
 : scales-4spire
-  scales gradient1 3fg*
-  4spire gradient1 gradient-invert 3fg* 3f+
+  scales gradient1 f3g*
+  4spire gradient1 gradient-invert f3g* f3+
 ;
 
 : scales-4spire-dithered
