@@ -5,7 +5,9 @@ Includes several literate programs:
   * literate - The system itself in literate style.
   * events - Event driven programming.
 
-## Install
+Documentation and sample output at https://bradn123.github.io/literateforth/
+
+## Install and Run
 
 ```
 sudo apt install calibre gforth
